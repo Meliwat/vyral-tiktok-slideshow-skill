@@ -119,18 +119,17 @@ Optional:
 Example:
 
 ```text
-Build a 6-slide TikTok photo slideshow for a handmade soy candle shop.
+Build a 5-slide TikTok photo slideshow for a handmade soy candle shop.
 Goal: sell the amber jar candle to cozy home decor buyers.
 Audience: women 25 to 40 who want their apartment to feel warmer at night.
-Use product photos, shelf photos, and closeups of the lit candle.
+Use product photos, shelf photos, and closeups of the lit candle, one distinct photo per slide.
 Style: clean TikTok caption style, high contrast, direct, no fluff.
 Captions, verbatim:
 1. The $24 candle I keep lighting before guests come over
 2. Not because it smells "nice"
 3. Because the whole room feels cleaner in 10 minutes
 4. Amber jar, soy wax, no headache-heavy perfume
-5. I keep one on the entry table and one by the couch
-6. Save this if your apartment needs a reset
+5. Save this if your apartment needs a reset
 CTA: shop the amber jar candle.
 Autopilot: post 1 variant per day for 7 days, rotating shelf, nightstand, and entry table photos.
 ```

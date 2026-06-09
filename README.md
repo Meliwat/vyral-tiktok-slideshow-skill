@@ -14,7 +14,7 @@ The candle-shop example below went from a one-line prompt to these real 1080x135
 
 | | | |
 |---|---|---|
-| ![Slide 1](skill/examples/renders/slide-01.jpg) | ![Slide 3](skill/examples/renders/slide-03.jpg) | ![Slide 6](skill/examples/renders/slide-06.jpg) |
+| ![Slide 1](skill/examples/renders/slide-01.jpg) | ![Slide 3](skill/examples/renders/slide-03.jpg) | ![Slide 5](skill/examples/renders/slide-05.jpg) |
 
 ## What It Does
 
@@ -26,19 +26,17 @@ The candle-shop example below went from a one-line prompt to these real 1080x135
 - Includes a standalone interactive Command Center HTML board for planning outside Claude.
 - Includes optional Vyral MCP setup instructions for users who want Claude to render, publish, and automate.
 
-## Does The Loop Actually Work?
+## Receipts
 
-Fair question. Vyral's [proof board](https://vyral.farm/proof?ref=github) tracks founder-run autopilots posting Vyral-built slideshows to TikTok daily, with view counts added as they accumulate. No invented screenshots, no borrowed metrics; entries appear as they happen.
+The [proof board](https://vyral.farm/proof?ref=github) tracks autopilot accounts posting Vyral-built slideshows to TikTok every day, with view counts added as they accumulate. Every entry is a real post you can click through to.
 
-## Why It Is Useful Even Without Vyral
+## No Vyral Required
 
-Users can take the output and make posts manually in TikTok, CapCut, Canva, or any editor. Vyral is the faster execution layer for people who want the slides rendered and posted for them: new accounts get 50 free credits (a build costs 10, no card needed), so the first few slideshows render free.
-
-That makes this safe to share as a genuinely useful free tool rather than a thin ad.
+Everything the Skill produces works on its own: take the captions and shot list into the TikTok app, CapCut, Canva, or any editor and build the posts yourself. If you'd rather have the slides rendered and posted for you, connect Vyral: new accounts get 50 free credits with no card, and a slideshow build costs 10, so your first few render free.
 
 ## Install In Claude.ai
 
-Heads-up: uploading skills and adding custom connectors on claude.ai requires a paid Claude plan (Pro or higher). That is Anthropic's gate, not ours. The offline planning board below works for everyone, no Claude account needed.
+Heads-up: uploading skills and adding custom connectors on claude.ai requires a paid Claude plan (Pro or higher, an Anthropic requirement). The offline planning board below works for everyone, no Claude account needed.
 
 1. Download the latest release ZIP, or run `./scripts/package.sh`.
 2. Open Claude.
@@ -93,7 +91,7 @@ Open this file in a browser:
 skill/assets/command-center.html
 ```
 
-It is a small offline planning board for generating hooks, a slide outline, a 7-day cadence, and a Vyral-ready prompt. The "Render with Vyral" button copies the prompt and opens the connect walkthrough. A Claude Skill cannot ship a persistent native UI, but it can bundle assets and instruct Claude to create or fill an artifact. This HTML board is the repo's shareable UI layer.
+It is a small offline planning board: type in a product or niche and it generates hooks, a slide outline, a 7-day cadence, and a pasteable Vyral-ready prompt. No install, no account, no internet after the page loads. The "Render with Vyral" button copies the prompt and opens the connect walkthrough.
 
 ## Example Prompts
 
@@ -121,6 +119,7 @@ skill/
     skincare-brand.md
     etsy-candle-shop.md
     local-restaurant.md
+    renders/            # real slides rendered from the candle-shop example
   assets/
     command-center.html
 scripts/
