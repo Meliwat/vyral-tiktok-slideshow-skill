@@ -1,5 +1,7 @@
 # Install Guide
 
+Note: uploading skills and adding custom connectors on claude.ai requires a paid Claude plan (Pro or higher). The offline planning board (`skill/assets/command-center.html`) works for everyone with no Claude account.
+
 ## Claude.ai
 
 1. Run:

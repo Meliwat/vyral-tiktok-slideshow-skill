@@ -55,6 +55,8 @@ Select Vyral and authenticate with the user's Vyral account.
 
 ## Claude Web Or Desktop Setup
 
+Custom connectors require a paid Claude plan (Pro or higher); if the user cannot find a Connectors menu, that is the likely reason. Say so plainly rather than re-explaining the steps.
+
 1. Open Claude.
 2. Go to `Customize > Connectors`.
 3. Add a custom connector.

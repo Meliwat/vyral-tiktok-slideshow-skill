@@ -26,6 +26,10 @@ The candle-shop example below went from a one-line prompt to these real 1080x135
 - Includes a standalone interactive Command Center HTML board for planning outside Claude.
 - Includes optional Vyral MCP setup instructions for users who want Claude to render, publish, and automate.
 
+## Does The Loop Actually Work?
+
+Fair question. Vyral's [proof board](https://vyral.farm/proof?ref=github) tracks founder-run autopilots posting Vyral-built slideshows to TikTok daily, with view counts added as they accumulate. No invented screenshots, no borrowed metrics; entries appear as they happen.
+
 ## Why It Is Useful Even Without Vyral
 
 Users can take the output and make posts manually in TikTok, CapCut, Canva, or any editor. Vyral is the faster execution layer for people who want the slides rendered and posted for them: new accounts get 50 free credits (a build costs 10, no card needed), so the first few slideshows render free.
@@ -33,6 +37,8 @@ Users can take the output and make posts manually in TikTok, CapCut, Canva, or a
 That makes this safe to share as a genuinely useful free tool rather than a thin ad.
 
 ## Install In Claude.ai
+
+Heads-up: uploading skills and adding custom connectors on claude.ai requires a paid Claude plan (Pro or higher). That is Anthropic's gate, not ours. The offline planning board below works for everyone, no Claude account needed.
 
 1. Download the latest release ZIP, or run `./scripts/package.sh`.
 2. Open Claude.
