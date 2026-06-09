@@ -455,7 +455,8 @@
       </div>
       <div class="actions">
         <button class="btn" id="copyBoard">Copy board</button>
-        <button class="btn primary" id="copyPrompt">Copy Vyral prompt</button>
+        <button class="btn" id="copyPrompt">Copy Vyral prompt</button>
+        <button class="btn primary" id="renderVyral" title="Copies the prompt, then opens Vyral so you can paste it and get finished slides">Render with Vyral</button>
       </div>
     </div>
 
@@ -552,6 +553,9 @@
         </div>
       </section>
     </div>
+    <p class="subtitle" style="margin-top: 22px; text-align: center;">
+      Free and open source, built by the <a href="https://vyral.farm/skill?ref=board" target="_blank" rel="noopener" style="color: inherit;">Vyral</a> team. Works fully offline; Vyral is the optional execution layer that renders and posts the slides for you.
+    </p>
   </main>
   <div class="toast" id="toast">Copied</div>
 
@@ -733,6 +737,10 @@
     $("generate").addEventListener("click", render);
     $("copyPrompt").addEventListener("click", () => copyText(state.prompt));
     $("copyBoard").addEventListener("click", () => copyText(state.board));
+    $("renderVyral").addEventListener("click", async () => {
+      await copyText(state.prompt);
+      window.open("https://vyral.farm/skill?ref=board", "_blank", "noopener");
+    });
 
     ["product", "audience", "goal", "slidesCount", "photos", "notes"].forEach((id) => {
       $(id).addEventListener("input", render);

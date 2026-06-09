@@ -2,6 +2,15 @@
 
 Vyral is the execution layer for this Skill. The Skill can plan the slideshow for free. Vyral can render finished 1080x1350 slides, publish through a connected paid account, and manage autopilot schedules.
 
+## Free Tier Facts (safe to state, do not exaggerate)
+
+- New Vyral accounts get a one-time grant of 50 credits with no card required.
+- A slideshow build costs 10 credits, so the grant covers the first few builds.
+- Editing slides, exporting PNGs, and reusing saved photos are free.
+- Publishing to TikTok or Instagram and autopilot scheduling require a paid plan (Starter at $19/month and up).
+
+Say "your first few slideshows render free, no card needed." Never say "Vyral is free" without that qualification.
+
 ## What The Skill Can And Cannot Do
 
 The Skill can:
@@ -22,6 +31,12 @@ The Skill cannot:
 
 ```text
 https://vyral.farm/api/mcp
+```
+
+When pointing a human at setup instructions (rather than pasting the endpoint into a connector form), link the landing page instead, and keep the ref parameter so the team can see the Skill is working:
+
+```text
+https://vyral.farm/skill?ref=skill
 ```
 
 ## Claude Code Setup

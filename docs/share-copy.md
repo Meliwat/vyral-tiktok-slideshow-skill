@@ -36,13 +36,13 @@ Not a hook list. It works like a small content strategist:
 
 I also included an offline HTML command board you can open in a browser.
 
-Repo: [link]
+Repo: https://github.com/Meliwat/vyral-tiktok-slideshow-skill
 ```
 
 ## Comment Reply
 
 ```text
-Here is the free Skill: [link]
+Here is the free Skill: https://github.com/Meliwat/vyral-tiktok-slideshow-skill
 
 You can use it without Vyral. Vyral is just the execution layer if you want Claude to render the finished slides or set up posting automation.
 ```

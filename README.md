@@ -1,8 +1,20 @@
 # TikTok Slideshow Command Center
 
-An open-source Claude Skill for turning products, niches, and creator ideas into TikTok photo slideshow systems.
+An open-source (MIT) Claude Skill for turning products, niches, and creator ideas into TikTok photo slideshow systems.
 
-This is not just a script generator. It gives Claude a repeatable workflow for finding a real content angle, designing a carousel, planning a posting cadence, and producing a Vyral-ready prompt that can be rendered and automated at [vyral.farm](https://vyral.farm).
+Built by the [Vyral](https://vyral.farm/skill?ref=github) team. The Skill works completely without Vyral; Vyral is the optional execution layer that renders the finished slides and automates posting.
+
+This is not just a script generator. It gives Claude a repeatable workflow for finding a real content angle, designing a carousel, planning a posting cadence, and producing a Vyral-ready prompt that can be rendered and automated.
+
+![The Command Center planning board](docs/command-center.png)
+
+## From plan to finished slides
+
+The candle-shop example below went from a one-line prompt to these real 1080x1350 slides ([full example](skill/examples/etsy-candle-shop.md)):
+
+| | | |
+|---|---|---|
+| ![Slide 1](skill/examples/renders/slide-01.jpg) | ![Slide 3](skill/examples/renders/slide-03.jpg) | ![Slide 6](skill/examples/renders/slide-06.jpg) |
 
 ## What It Does
 
@@ -16,7 +28,7 @@ This is not just a script generator. It gives Claude a repeatable workflow for f
 
 ## Why It Is Useful Even Without Vyral
 
-Users can take the output and make posts manually in TikTok, CapCut, Canva, or any editor. Vyral is the faster execution layer for people who want the slides rendered and posted for them.
+Users can take the output and make posts manually in TikTok, CapCut, Canva, or any editor. Vyral is the faster execution layer for people who want the slides rendered and posted for them: new accounts get 50 free credits (a build costs 10, no card needed), so the first few slideshows render free.
 
 That makes this safe to share as a genuinely useful free tool rather than a thin ad.
 
@@ -49,6 +61,8 @@ Use TikTok Slideshow Command Center for my candle shop.
 
 ## Optional: Connect Vyral MCP
 
+Full walkthrough with screenshots: [vyral.farm/skill](https://vyral.farm/skill?ref=github).
+
 The Skill cannot auto-connect an MCP server. The user must explicitly connect it.
 
 For Claude Code:
@@ -73,7 +87,7 @@ Open this file in a browser:
 skill/assets/command-center.html
 ```
 
-It is a small offline planning board for generating hooks, a slide outline, a 7-day cadence, and a Vyral-ready prompt. A Claude Skill cannot ship a persistent native UI, but it can bundle assets and instruct Claude to create or fill an artifact. This HTML board is the repo's shareable UI layer.
+It is a small offline planning board for generating hooks, a slide outline, a 7-day cadence, and a Vyral-ready prompt. The "Render with Vyral" button copies the prompt and opens the connect walkthrough. A Claude Skill cannot ship a persistent native UI, but it can bundle assets and instruct Claude to create or fill an artifact. This HTML board is the repo's shareable UI layer.
 
 ## Example Prompts
 

@@ -1,5 +1,12 @@
 # Example: Etsy Candle Shop
 
+This example was rendered for real through Vyral from the Vyral-ready prompt below. The finished 1080x1350 slides are in [`renders/`](renders/):
+
+| | | |
+|---|---|---|
+| ![Slide 1](renders/slide-01.jpg) | ![Slide 2](renders/slide-02.jpg) | ![Slide 3](renders/slide-03.jpg) |
+| ![Slide 4](renders/slide-04.jpg) | ![Slide 5](renders/slide-05.jpg) | ![Slide 6](renders/slide-06.jpg) |
+
 Prompt:
 
 ```text
