@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>TikTok Slideshow Command Center</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --ink: #171615;
+      --muted: #716b63;
+      --line: #ddd4c8;
+      --paper: #fffdf8;
+      --paper-2: #eee8dd;
+      --green: #13795b;
+      --green-soft: #dcefe6;
+      --blue: #2454a6;
+      --blue-soft: #dde7fa;
+      --rose: #a33a4c;
+      --rose-soft: #f4dfe3;
+      --yellow: #8a640d;
+      --yellow-soft: #f5e7b8;
+      --shadow: 0 18px 55px rgba(45, 36, 24, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0)),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 46px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: 0 2px 10px rgba(45, 36, 24, 0.08);
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.55rem);
+      line-height: 1.02;
+      max-width: 800px;
+    }
+
+    .subtitle {
+      margin-top: 7px;
+      max-width: 760px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #b9aa98;
+    }
+
+    .btn.primary {
+      border-color: #111;
+      background: #111;
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 0.86fr) minmax(360px, 1.14fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,253,248,0.92);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding: 16px;
+      background: rgba(255,255,255,0.45);
+    }
+
+    .panel-head h2 {
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .form {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      color: var(--ink);
+      padding: 11px 12px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(19, 121, 91, 0.13);
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .output {
+      display: grid;
+      gap: 18px;
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+
+    .section-title h3 {
+      font-size: 0.92rem;
+    }
+
+    .section-body {
+      padding: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .mini {
+      min-height: 116px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: white;
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.86rem;
+    }
+
+    .mini p {
+      color: var(--muted);
+      line-height: 1.42;
+      font-size: 0.86rem;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1.2fr) repeat(5, minmax(44px, 0.4fr)) minmax(56px, 0.35fr);
+      gap: 6px;
+      align-items: stretch;
+      margin-bottom: 6px;
+    }
+
+    .score-row > div {
+      display: flex;
+      align-items: center;
+      min-height: 38px;
+      border-radius: 7px;
+      background: white;
+      padding: 8px;
+      font-size: 0.82rem;
+      border: 1px solid var(--line);
+    }
+
+    .score-row.header > div {
+      background: #211f1c;
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slides {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slide {
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
+      border: 1px solid #24211d;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.62)),
+        linear-gradient(140deg, #c4b5a4, #728c75 50%, #303c59);
+      color: white;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 26px rgba(24, 20, 16, 0.15);
+    }
+
+    .slide .num {
+      width: fit-content;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .slide .caption {
+      font-size: clamp(0.9rem, 1.4vw, 1.08rem);
+      line-height: 1.06;
+      font-weight: 950;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.55);
+    }
+
+    .slide .photo {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.74rem;
+      line-height: 1.3;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #24211d;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 7px;
+      padding: 5px 8px;
+      margin: 3px 5px 3px 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .tag.rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .tag.yellow {
+      background: var(--yellow-soft);
+      color: var(--yellow);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #111;
+      color: white;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    @media (max-width: 900px) {
+      .topbar,
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .cards,
+      .slides {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .score-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100vw - 20px, 1180px);
+        padding-top: 14px;
+      }
+
+      .two,
+      .cards,
+      .slides {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">V</div>
+        <div>
+          <h1>TikTok Slideshow Command Center</h1>
+          <p class="subtitle">Plan a photo slideshow system, not a one-off caption. Build hooks, score angles, map slides, and copy a Vyral-ready prompt.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="copyBoard">Copy board</button>
+        <button class="btn primary" id="copyPrompt">Copy Vyral prompt</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Input</h2>
+          <span class="pill">Offline</span>
+        </div>
+        <div class="form">
+          <label>
+            Product or niche
+            <input id="product" value="Amber jar soy candles">
+          </label>
+          <label>
+            Audience
+            <input id="audience" value="Women 25 to 40 who like cozy apartment decor">
+          </label>
+          <div class="two">
+            <label>
+              Goal
+              <select id="goal">
+                <option>Sales</option>
+                <option>Saves</option>
+                <option>Followers</option>
+                <option>Local visits</option>
+                <option>Leads</option>
+              </select>
+            </label>
+            <label>
+              Slides
+              <select id="slidesCount">
+                <option>5</option>
+                <option selected>6</option>
+                <option>7</option>
+                <option>8</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Available photos
+            <textarea id="photos">Product closeups, lit candle, entry table, nightstand, packaging, cozy room photo</textarea>
+          </label>
+          <label>
+            Notes
+            <textarea id="notes">Price is $24. Soy wax. Warm scent. Avoid headache-heavy perfume claims.</textarea>
+          </label>
+          <button class="btn primary" id="generate">Generate board</button>
+          <p class="note">This board runs entirely in your browser. It does not upload photos or data.</p>
+        </div>
+      </section>
+
+      <section class="output" id="output">
+        <div class="section">
+          <div class="section-title">
+            <h3>Offer Snapshot</h3>
+            <span class="pill">Ready</span>
+          </div>
+          <div class="section-body cards" id="snapshot"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Opportunity Matrix</h3>
+            <span class="pill">Scored</span>
+          </div>
+          <div class="section-body" id="matrix"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Slide Map</h3>
+            <span class="pill">1080 x 1350</span>
+          </div>
+          <div class="section-body slides" id="slideMap"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Posting System</h3>
+            <span class="pill">7 days</span>
+          </div>
+          <div class="section-body" id="system"></div>
+        </div>
+
+        <div class="section">
+          <div class="section-title">
+            <h3>Vyral-ready Prompt</h3>
+            <span class="pill">Pasteable</span>
+          </div>
+          <div class="section-body">
+            <pre id="prompt"></pre>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      captions: [],
+      prompt: "",
+      board: ""
+    };
+
+    function clean(value) {
+      return String(value || "").trim();
+    }
+
+    function goalVerb(goal) {
+      const map = {
+        "Sales": "shop",
+        "Saves": "save",
+        "Followers": "follow",
+        "Local visits": "visit",
+        "Leads": "book"
+      };
+      return map[goal] || "act";
+    }
+
+    function productNoun(product) {
+      const first = clean(product).split(",")[0].trim();
+      return first || "this product";
+    }
+
+    function buildAngles(product, goal) {
+      const item = productNoun(product);
+      return [
+        { name: `The small reset: ${item}`, scores: [5, 4, 4, 5, 5] },
+        { name: `Before you buy: ${item}`, scores: [5, 3, 5, 5, 4] },
+        { name: `The shelf test`, scores: [4, 5, 4, 4, 5] },
+        { name: `Tiny upgrade, visible result`, scores: [4, 4, 4, 4, 5] },
+        { name: `${goal} without making content feel like an ad`, scores: [3, 4, 4, 4, 4] }
+      ].map((angle) => ({
+        ...angle,
+        total: angle.scores.reduce((sum, n) => sum + n, 0)
+      })).sort((a, b) => b.total - a.total);
+    }
+
+    function buildCaptions(product, audience, goal, notes, count) {
+      const item = productNoun(product).toLowerCase();
+      const action = goalVerb(goal);
+      const noteLine = notes.toLowerCase().includes("price") ? "The price makes the decision easier" : "The small detail is what makes it work";
+      const base = [
+        `The ${item} I would ${action} before buying another random option`,
+        "Not because it looks nice",
+        "Because it solves one specific moment",
+        noteLine,
+        "Put it where the problem already happens",
+        `Save this before your next ${item.replace(/s$/, "")} decision`,
+        "The best content angle is the one your photos can prove",
+        "Turn this into a repeatable weekly post"
+      ];
+      return base.slice(0, count);
+    }
+
+    function photoFor(i, photos) {
+      const list = clean(photos).split(",").map((x) => x.trim()).filter(Boolean);
+      if (!list.length) return "Product or lifestyle photo";
+      return list[i % list.length];
+    }
+
+    function render() {
+      const product = clean($("product").value);
+      const audience = clean($("audience").value);
+      const goal = clean($("goal").value);
+      const count = Number($("slidesCount").value);
+      const photos = clean($("photos").value);
+      const notes = clean($("notes").value);
+      const item = productNoun(product);
+      const angles = buildAngles(product, goal);
+      const winner = angles[0];
+      const captions = buildCaptions(product, audience, goal, notes, count);
+      state.captions = captions;
+
+      $("snapshot").innerHTML = [
+        ["Audience", audience || "Define the buyer or viewer."],
+        ["Promise", `${item} becomes a specific solution, not a generic product.`],
+        ["Conversion", `${goal}: make the next action obvious and low-friction.`]
+      ].map(([title, body]) => `<div class="mini"><strong>${escapeHtml(title)}</strong><p>${escapeHtml(body)}</p></div>`).join("");
+
+      $("matrix").innerHTML = `
+        <div class="score-row header">
+          <div>Angle</div><div>Urg</div><div>Proof</div><div>Curio</div><div>Intent</div><div>Repeat</div><div>Total</div>
+        </div>
+        ${angles.map((angle) => `
+          <div class="score-row">
+            <div><strong>${escapeHtml(angle.name)}</strong></div>
+            ${angle.scores.map((score) => `<div>${score}</div>`).join("")}
+            <div><strong>${angle.total}</strong></div>
+          </div>
+        `).join("")}
+        <p class="note" style="margin-top: 10px;">Winning angle: <strong>${escapeHtml(winner.name)}</strong>. It balances urgency, visual proof, and repeatability.</p>
+      `;
+
+      $("slideMap").innerHTML = captions.map((caption, i) => `
+        <article class="slide">
+          <div class="num">${i + 1}/${captions.length}</div>
+          <div class="caption">${escapeHtml(caption)}</div>
+          <div class="photo">${escapeHtml(photoFor(i, photos))}</div>
+        </article>
+      `).join("");
+
+      const days = [
+        "Winning angle with the strongest product photo",
+        "Objection-handling version",
+        "Shelf or routine version",
+        "Comparison version",
+        "Gift or use-case version",
+        "Behind-the-product version",
+        "CTA-heavy version"
+      ];
+      $("system").innerHTML = `
+        <div>
+          <span class="tag">Hook variants</span>
+          <span class="tag rose">Shot list</span>
+          <span class="tag yellow">Autopilot ready</span>
+        </div>
+        <div class="cards" style="margin-top: 10px;">
+          ${days.map((day, i) => `<div class="mini"><strong>Day ${i + 1}</strong><p>${escapeHtml(day)}</p></div>`).join("")}
+        </div>
+        <p class="note" style="margin-top: 12px;">Rotation rule: change the photo setting first, the hook second, and the CTA last. Do not change everything at once or you will not learn what worked.</p>
+      `;
+
+      state.prompt = [
+        `Build a ${captions.length}-slide TikTok photo slideshow for ${product || "this product or niche"}.`,
+        `Goal: ${goal}.`,
+        `Audience: ${audience || "the target buyer"}.`,
+        `Use ${photos || "product and lifestyle photos"}.`,
+        "Style: clean TikTok caption style, high contrast, direct, no fluff.",
+        "Captions, verbatim:",
+        ...captions.map((caption, i) => `${i + 1}. ${caption}`),
+        `CTA: ${goalVerb(goal)} ${item}.`,
+        "Autopilot: post one variant per day for 7 days, rotating photo setting and hook."
+      ].join("\n");
+
+      $("prompt").textContent = state.prompt;
+
+      state.board = [
+        "# TikTok Slideshow Command Center",
+        "",
+        `Product or niche: ${product}`,
+        `Audience: ${audience}`,
+        `Goal: ${goal}`,
+        "",
+        `Winning angle: ${winner.name}`,
+        "",
+        "Slides:",
+        ...captions.map((caption, i) => `${i + 1}. ${caption} | Photo: ${photoFor(i, photos)}`),
+        "",
+        "Vyral-ready prompt:",
+        state.prompt
+      ].join("\n");
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    async function copyText(text) {
+      await navigator.clipboard.writeText(text);
+      const toast = $("toast");
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1100);
+    }
+
+    $("generate").addEventListener("click", render);
+    $("copyPrompt").addEventListener("click", () => copyText(state.prompt));
+    $("copyBoard").addEventListener("click", () => copyText(state.board));
+
+    ["product", "audience", "goal", "slidesCount", "photos", "notes"].forEach((id) => {
+      $(id).addEventListener("input", render);
+      $(id).addEventListener("change", render);
+    });
+
+    render();
+  </script>
+</body>
+</html>

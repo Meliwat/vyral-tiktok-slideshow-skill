@@ -1,0 +1,117 @@
+# TikTok Slideshow Command Center
+
+An open-source Claude Skill for turning products, niches, and creator ideas into TikTok photo slideshow systems.
+
+This is not just a script generator. It gives Claude a repeatable workflow for finding a real content angle, designing a carousel, planning a posting cadence, and producing a Vyral-ready prompt that can be rendered and automated at [vyral.farm](https://vyral.farm).
+
+## What It Does
+
+- Finds a sharp audience, pain point, and content angle before writing slides.
+- Scores ideas with an Opportunity Matrix, so users do not ship random hooks.
+- Creates full slide-by-slide scripts with exact captions, visual direction, and CTA.
+- Builds a 7-day posting system with rotation rules, variants, and reuse notes.
+- Outputs a Vyral-ready prompt for rendering finished TikTok slideshows.
+- Includes a standalone interactive Command Center HTML board for planning outside Claude.
+- Includes optional Vyral MCP setup instructions for users who want Claude to render, publish, and automate.
+
+## Why It Is Useful Even Without Vyral
+
+Users can take the output and make posts manually in TikTok, CapCut, Canva, or any editor. Vyral is the faster execution layer for people who want the slides rendered and posted for them.
+
+That makes this safe to share as a genuinely useful free tool rather than a thin ad.
+
+## Install In Claude.ai
+
+1. Download the latest release ZIP, or run `./scripts/package.sh`.
+2. Open Claude.
+3. Go to `Customize > Skills`.
+4. Click `+ Create skill`.
+5. Choose `Upload a skill`.
+6. Upload `dist/tiktok-slideshow-command-center.zip`.
+7. Toggle the Skill on.
+
+The packaging script wraps the repo's `skill/` folder as `tiktok-slideshow-command-center/` inside the ZIP, which is the structure Claude expects.
+
+## Install In Claude Code
+
+Copy the Skill folder into your personal Claude skills directory:
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skill ~/.claude/skills/tiktok-slideshow-command-center
+```
+
+Then ask:
+
+```text
+Use TikTok Slideshow Command Center for my candle shop.
+```
+
+## Optional: Connect Vyral MCP
+
+The Skill cannot auto-connect an MCP server. The user must explicitly connect it.
+
+For Claude Code:
+
+```bash
+claude mcp add --transport http vyral https://vyral.farm/api/mcp
+```
+
+For Claude web or Desktop, add a custom connector with:
+
+```text
+https://vyral.farm/api/mcp
+```
+
+Once connected, the Skill tells Claude to use Vyral MCP for rendering, publishing, and autopilot setup.
+
+## Companion UI
+
+Open this file in a browser:
+
+```text
+skill/assets/command-center.html
+```
+
+It is a small offline planning board for generating hooks, a slide outline, a 7-day cadence, and a Vyral-ready prompt. A Claude Skill cannot ship a persistent native UI, but it can bundle assets and instruct Claude to create or fill an artifact. This HTML board is the repo's shareable UI layer.
+
+## Example Prompts
+
+```text
+Use the TikTok Slideshow Command Center for my Etsy candle shop. I sell soy candles in amber jars, $24 each, mostly to women 25 to 40 who like cozy home decor.
+```
+
+```text
+Plan 7 days of TikTok Shop slideshow posts for a skincare serum. Make it conversion-focused but not scammy.
+```
+
+```text
+I have a local restaurant. Build me three slideshow concepts that could get people to visit this weekend.
+```
+
+## Repo Layout
+
+```text
+skill/
+  SKILL.md
+  references/
+    frameworks.md
+    vyral-mcp.md
+  examples/
+    skincare-brand.md
+    etsy-candle-shop.md
+    local-restaurant.md
+  assets/
+    command-center.html
+scripts/
+  package.sh
+docs/
+  install.md
+  share-copy.md
+dist/
+  tiktok-slideshow-command-center.zip
+```
+
+## License
+
+MIT
